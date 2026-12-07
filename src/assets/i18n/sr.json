@@ -22,7 +22,12 @@
     "SUBMIT": "Pošalji odgovore",
     "SUBMIT_SENDING": "Šaljem…",
     "SUBMIT_HINT": "Odgovorite na sve tvrdnje da biste mogli da pošaljete upitnik.",
-    "SUBMIT_ERROR": "Greška pri slanju odgovora. Pokušajte ponovo."
+    "SUBMIT_ERROR": "Greška pri slanju odgovora. Pokušajte ponovo.",
+    "SCALE_1": "Uopšte se ne odnosi na mene",
+    "SCALE_2": "Donekle se ne odnosi na mene",
+    "SCALE_3": "Niti se odnosi, niti se ne odnosi na mene",
+    "SCALE_4": "Donekle se odnosi na mene",
+    "SCALE_5": "Potpuno se odnosi na mene"
   },
   "SUBSCALE": {
     "RA": "Racionalna sposobnost",
@@ -34,7 +39,8 @@
   },
   "DONE": {
     "TITLE": "Hvala vam!",
-    "TEXT": "Vaši odgovori su uspešno sačuvani. Možete zatvoriti ovu stranicu."
+    "TEXT": "Vaši odgovori su uspešno sačuvani. Možete zatvoriti ovu stranicu.",
+    "BACK": "Nazad na moje korake"
   },
   "ACCESS_INFO": {
     "TITLE": "Pristup samo preko ličnog linka",
@@ -66,7 +72,7 @@
       "12": "Uživam u intelektualnim izazovima.",
       "13": "Ne volim kada moram mnogo da razmišljam.",
       "14": "Uživam u rešavanju problema koji zahtevaju naporno razmišljanje.",
-      "15": "Razmišljanje za mene nije pojam zabavne aktivnosti.",
+      "15": "Razmišljanje nije moja zamisao o prijatnoj aktivnosti.",
       "16": "Više volim složene nego jednostavne probleme.",
       "17": "Dugotrajno i naporno razmišljanje o nečemu mi pričinjava malo zadovoljstva.",
       "18": "Uživam u razmišljanju o apstraktnim pojmovima.",
@@ -74,7 +80,7 @@
       "20": "Učenje novih načina razmišljanja mi je veoma privlačno.",
       "21": "Nemam naročito dobar osećaj za intuiciju.",
       "22": "Oslanjanje na unutrašnji osećaj mi obično pomaže u rešavanju životnih problema.",
-      "23": "Verujem da treba verovati predosećajima.",
+      "23": "Verujem u to da treba verovati svojim predosećajima.",
       "24": "Verujem svojim prvim utiscima o ljudima.",
       "25": "Kada je u pitanju poverenje u ljude, obično se mogu osloniti na svoj unutrašnji osećaj.",
       "26": "Kada bih se oslanjao/la na svoje unutrašnje osećaje, često bih grešio/la.",

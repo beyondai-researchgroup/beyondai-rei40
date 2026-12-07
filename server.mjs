@@ -178,6 +178,29 @@ app.get('/api/participant/:id', async (req, res) => {
 // participants reach this app exclusively via an emailed /link/:token URL now, issued by the
 // Consent app. Resolves against SurveyAccessToken (SurveyType='REI40') + Rei40Result as the
 // completion signal, same as the plan's design — no separate "consumed" flag on the token row.
+// The participant's own page of steps (a research that uses one): "done" offers the way back to it.
+app.get('/api/link/:token/portal', async (req, res) => {
+  const token = req.params.token;
+  if (!isNonEmptyString(token, 64)) {
+    res.status(400).json({ error: 'Invalid token' });
+    return;
+  }
+  try {
+    const rows = await getDb()`
+      SELECT pl."Token" FROM "SurveyAccessToken" sat
+      JOIN "Participant" p ON p."Guid" = sat."ParticipantGuid"
+      JOIN "Research" r ON r."Id" = p."ResearchId"
+      JOIN "ParticipantPortalLink" pl ON pl."ParticipantGuid" = p."Guid"
+      WHERE sat."Token" = ${token} AND sat."SurveyType" = 'REI40' AND r."UseProgressPortal" = TRUE LIMIT 1
+    `;
+    const base = (process.env.FORMS_APP_URL || 'http://localhost:4306').replace(/\/$/, '');
+    res.json({ url: rows.length ? `${base}/p/${rows[0].Token}` : null });
+  } catch (err) {
+    console.error('[DB] portal lookup error:', err);
+    res.json({ url: null });
+  }
+});
+
 app.get('/api/link/:token', async (req, res) => {
   const token = req.params.token;
   if (!isNonEmptyString(token, 64)) {
@@ -261,12 +284,13 @@ const CODE_REVIEW_TOKEN_TTL_MS = 100 * 365 * 24 * 60 * 60 * 1000;
  */
 async function maybeSendIntroEmail(sql, participantGuid) {
   const rows = await sql`
-    SELECT p."Email", p."Language", r."TaskType", r."EmailSenderName", r."StudyDisplayName", r."Name" AS "ResearchName", r."ShowBeyondAiBranding"
+    SELECT p."Email", p."Language", r."TaskType", r."EmailSenderName", r."StudyDisplayName", r."Name" AS "ResearchName", r."ShowBeyondAiBranding", r."FlowMode"
     FROM "Participant" p JOIN "Research" r ON r."Id" = p."ResearchId"
     WHERE p."Guid" = ${participantGuid}
   `;
   const p = rows[0];
-  if (!p || p.TaskType !== 'PR_REVIEW') return;
+  // A protocol research has its own engine (and its own mails); this classic Intro mail never applies to it.
+  if (!p || p.TaskType !== 'PR_REVIEW' || p.FlowMode === 'PROTOCOL') return;
 
   const rei40Done = await sql`SELECT 1 FROM "Rei40Result" WHERE "ParticipantGuid" = ${participantGuid} LIMIT 1`;
   if (!rei40Done.length) return;

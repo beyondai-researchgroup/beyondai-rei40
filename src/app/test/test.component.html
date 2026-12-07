@@ -8,8 +8,9 @@
       }
       <p class="test-lead">{{ 'TEST.LEAD' | translate }}</p>
       <div class="scale-legend">
-        <span class="scale-legend-item"><b>1</b> - {{ 'TEST.SCALE_LOW' | translate }}</span>
-        <span class="scale-legend-item"><b>5</b> - {{ 'TEST.SCALE_HIGH' | translate }}</span>
+        @for (v of [1, 2, 3, 4, 5]; track v) {
+          <span class="scale-legend-item"><b>{{ v }}</b> - {{ 'TEST.SCALE_' + v | translate }}</span>
+        }
       </div>
     </header>
 
@@ -20,7 +21,9 @@
 
     @for (section of sections; track section.subscale) {
       <section class="subscale-section">
-        <h2 class="subscale-title">{{ 'SUBSCALE.' + section.subscale | translate }}</h2>
+        @if (section.subscale) {
+          <h2 class="subscale-title">{{ 'SUBSCALE.' + section.subscale | translate }}</h2>
+        }
         <div class="item-list">
           @for (item of section.items; track item.id) {
             <div class="item-row card" [class.item-row--answered]="answers()[item.id] !== undefined">

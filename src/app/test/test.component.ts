@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { StateService } from '../services/state.service';
 import { DatabaseService, Rei40ResultDto } from '../services/database.service';
-import { REI40_ITEMS, REI40_SUBSCALE_ORDER, Rei40Item, Rei40Subscale, Rei40Scores, computeRei40Scores } from '../data/rei40-items';
+import { REI40_ITEMS, Rei40Item, Rei40Subscale, Rei40Scores, computeRei40Scores } from '../data/rei40-items';
 import {
   REI_SHORT_ITEMS,
   REI_SHORT_RATIONALITY_IDS,
@@ -12,7 +12,13 @@ import {
 } from '../data/rei40-short-items';
 import { TimerDisplayComponent } from '../shared/timer-display/timer-display.component';
 
-type SectionKey = Rei40Subscale | 'RATIONALITY' | 'EXPERIENTIALITY';
+type SectionKey = Rei40Subscale | 'RATIONALITY' | 'EXPERIENTIALITY' | '';
+
+/**
+ * Presentation order of the published REI form (the 40 items interleaved, no subscale headings). The ids are this app's item ids, which keep their
+ * subscale and scoring; only the order a participant sees follows the published form.
+ */
+const REI40_FORM_ORDER = [4, 31, 11, 29, 30, 13, 32, 2, 10, 39, 40, 12, 28, 3, 7, 27, 14, 33, 25, 15, 16, 22, 5, 26, 34, 6, 24, 17, 18, 35, 23, 1, 36, 19, 20, 37, 8, 38, 21, 9];
 
 interface Section {
   subscale: SectionKey;
@@ -42,10 +48,7 @@ export class TestComponent implements OnInit {
         { subscale: 'RATIONALITY', items: REI_SHORT_ITEMS.filter((i) => REI_SHORT_RATIONALITY_IDS.includes(i.id)) },
         { subscale: 'EXPERIENTIALITY', items: REI_SHORT_ITEMS.filter((i) => REI_SHORT_EXPERIENTIALITY_IDS.includes(i.id)) },
       ]
-    : REI40_SUBSCALE_ORDER.map((subscale) => ({
-        subscale,
-        items: REI40_ITEMS.filter((i) => i.subscale === subscale),
-      }));
+    : [{ subscale: '' as SectionKey, items: REI40_FORM_ORDER.map((id) => REI40_ITEMS.find((i) => i.id === id)!) }];
 
   readonly totalItems = this.isShortForm ? REI_SHORT_ITEMS.length : REI40_ITEMS.length;
   readonly answers = signal<Record<number, number>>({});

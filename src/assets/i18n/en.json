@@ -22,7 +22,12 @@
     "SUBMIT": "Submit answers",
     "SUBMIT_SENDING": "Sending…",
     "SUBMIT_HINT": "Answer every statement to submit the questionnaire.",
-    "SUBMIT_ERROR": "Error sending your answers. Please try again."
+    "SUBMIT_ERROR": "Error sending your answers. Please try again.",
+    "SCALE_1": "Definitely not true of myself",
+    "SCALE_2": "Somewhat not true of myself",
+    "SCALE_3": "Neither true nor untrue of myself",
+    "SCALE_4": "Somewhat true of myself",
+    "SCALE_5": "Definitely true of myself"
   },
   "SUBSCALE": {
     "RA": "Rational Ability",
@@ -34,7 +39,8 @@
   },
   "DONE": {
     "TITLE": "Thank you!",
-    "TEXT": "Your answers were saved successfully. You may close this page."
+    "TEXT": "Your answers were saved successfully. You may close this page.",
+    "BACK": "Back to my steps"
   },
   "ACCESS_INFO": {
     "TITLE": "Access via personal link only",
@@ -53,7 +59,7 @@
   "REI40": {
     "ITEM": {
       "1": "I have a logical mind.",
-      "2": "I am not that good at figuring out complicated problems.",
+      "2": "I'm not that good at figuring out complicated problems.",
       "3": "Reasoning things out carefully is not one of my strong points.",
       "4": "I am not very good at solving problems that require careful logical analysis.",
       "5": "I don't reason well under pressure.",

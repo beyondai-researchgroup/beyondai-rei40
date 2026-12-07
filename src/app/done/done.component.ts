@@ -11,6 +11,9 @@ import { TranslateModule } from '@ngx-translate/core';
         <span class="done-icon" aria-hidden="true">✓</span>
         <h1 class="done-title">{{ 'DONE.TITLE' | translate }}</h1>
         <p class="done-text">{{ 'DONE.TEXT' | translate }}</p>
+        @if (portalUrl) {
+          <a class="btn-primary done-back" data-testid="back-to-steps" [href]="portalUrl">{{ 'DONE.BACK' | translate }}</a>
+        }
       </div>
     </div>
   `,
@@ -39,10 +42,14 @@ import { TranslateModule } from '@ngx-translate/core';
       font-size: 26px;
       font-weight: 700;
     }
+    .done-back { width: auto; text-decoration: none; margin-top: 8px; }
     .done-text {
       color: var(--color-muted);
       margin: 0;
     }
   `],
 })
-export class DoneComponent {}
+export class DoneComponent {
+  /** The way back to the participant's own page of steps, when the research has one. */
+  readonly portalUrl: string | null = (() => { try { return sessionStorage.getItem('beyondai-portal-url'); } catch { return null; } })();
+}
