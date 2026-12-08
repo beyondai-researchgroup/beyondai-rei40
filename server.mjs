@@ -11,6 +11,7 @@ import { createLocalSql } from './server/local-db.mjs';
 import { sendMail } from './server/email/mailer.mjs';
 import { resolveBranding } from './server/email/branding.mjs';
 import { buildIntroTaskEmail } from './server/email/introTaskEmail.mjs';
+import { platformUrl } from './server/app-urls.mjs';
 
 const PORT = process.env.PORT || 4310;
 
@@ -193,7 +194,7 @@ app.get('/api/link/:token/portal', async (req, res) => {
       JOIN "ParticipantPortalLink" pl ON pl."ParticipantGuid" = p."Guid"
       WHERE sat."Token" = ${token} AND sat."SurveyType" = 'REI40' AND r."UseProgressPortal" = TRUE LIMIT 1
     `;
-    const base = (process.env.FORMS_APP_URL || 'http://localhost:4306').replace(/\/$/, '');
+    const base = platformUrl('FORMS_APP_URL');
     res.json({ url: rows.length ? `${base}/p/${rows[0].Token}` : null });
   } catch (err) {
     console.error('[DB] portal lookup error:', err);
@@ -260,7 +261,7 @@ app.get('/api/link/:token', async (req, res) => {
   }
 });
 
-const CODE_REVIEW_APP_URL = process.env.CODE_REVIEW_APP_URL || 'http://localhost:4202';
+const CODE_REVIEW_APP_URL = platformUrl('CODE_REVIEW_APP_URL');
 // Same lifetime as admin-dashboard-andrejkatin's own CODE_REVIEW_TOKEN_TTL_MS — effectively
 // permanent (2026-10-02 follow-up, was 90 days), meant to be reused for the participant's whole
 // study run (Intro, both experimental sessions, every NASA-TLX handoff round-trip), not a
